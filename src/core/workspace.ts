@@ -1,7 +1,8 @@
 import { computed, inject, reactive, watch, type InjectionKey } from 'vue'
 import { decodeSnapshot, matches, seedNotes, type Snapshot } from './model'
-const storageKey = 'kusos-workspace-v1'
-export function createWorkspace() {
+export function createWorkspace(nodeId = 'workbench') {
+  // 原工作台保留旧存储；其它页面实例使用各自的命名空间。
+  const storageKey = nodeId === 'workbench' ? 'kusos-workspace-v1' : `kusos-workspace-v1:${encodeURIComponent(nodeId)}`
   let cached: Snapshot | null = null
   try { cached = decodeSnapshot(localStorage.getItem(storageKey)) } catch { /* 浏览器可能禁用存储 */ }
   const initial = cached ?? { notes: seedNotes.map(n => ({ ...n })), selectedId: seedNotes[0]!.id, draftTitle: seedNotes[0]!.title, draftBody: seedNotes[0]!.body }

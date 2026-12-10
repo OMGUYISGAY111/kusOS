@@ -1,6 +1,6 @@
-# KusOS 年代工作台
+# KusOS 网格空间
 
-Vue 3 + TypeScript + Vite 实例：1998 门户与 2025 现代工作台共享笔记、收藏、搜索和草稿，切换年代会更换布局与按钮实现。
+Vue 3 + TypeScript + Vite 实例：用固定 9×9 网格组织递归文件夹与独立页面。文件夹在父空间占 3×3，打开后拥有自己的完整网格；页面占 1×1，按注册表独立加载。原有的 1998 / 2025 年代工作台已接入为页面。
 
 ## 运行
 
@@ -9,16 +9,52 @@ npm install
 npm run dev
 ```
 
-`npm run build` 执行类型检查并生成 `dist/`，`npm test` 验证插件契约、搜索及缓存数据校验。
+`npm run build` 执行类型检查并生成 `dist/`，`npm test` 验证布局与树结构、导航地址、插件契约、搜索及缓存数据校验。
+
+## 使用网格空间
+
+- 点击文件夹进入下一层，点击页面打开应用；面包屑、返回上级和浏览器返回均可导航。
+- 点击空格添加项目，也可以通过右上角的“添加项目”自动寻找位置。
+- 页面占一个格子；文件夹按九宫对齐，必须有完整空宫。位置从零计数，文件夹左上角的 x/y 必须是 0、3 或 6。
+- 页面与文件夹布局保存在当前浏览器。窄屏保留可操作的格子尺寸，网格区域支持横向滚动。
+- 访问 `#/folder/fragments` 可以直达示例的第二层文件夹，`#/page/workbench` 可以直达原工作台；哈希路由不依赖服务器重写。
 
 ## 核心入口
 
-- `src/A.vue`：宿主。提供共享工作台、响应式主题和切换控件，不导入具体功能或主题。
+- `src/A.vue`：应用入口，只挂载空间宿主。
+- `src/space/SpaceHost.vue`：导航、面包屑、页面缓存及新增操作。
+- `src/space/model.ts`：节点表、布局、树结构校验与位置查找；尺寸由节点类型推导。
+- `src/space/FolderView.vue`：各层共用的九乘九网格，不包含子页面业务。
+- `src/space/PageHost.vue`：按页面实现标识加载注册组件，传入稳定的 `nodeId`。
+- `src/pages/registry.ts`：自动发现 `.page.ts` 页面实现。
+- `src/pages/workbench/Workbench.vue`：原工作台宿主，提供页面实例自己的业务状态与年代主题。
 - `src/core/registry.ts`：使用 Vite glob 自动发现 `.plugin.vue` 与 `.theme.ts`。
-- `src/core/workspace.ts`：业务状态与操作，位于主题树之外；草稿与笔记保存在当前浏览器 localStorage。
+- `src/core/workspace.ts`：工作台业务状态，位于主题树之外。不同页面实例按 nodeId 隔离笔记；原工作台沿用旧存储键。
 - `src/core/PluginOutlet.vue`：按语义区域渲染插件。
 - `src/core/ThemeButton.vue`：按主题选择按钮实现，属性和事件透传。
 - `src/themes/*/Shell.vue`：主题自己安排出口的位置。
+
+## 新增一种页面实现
+
+在 `src/pages/` 下新增 `my-page.page.ts`，导出满足 `PageDefinition` 的对象。注册表会自动发现，添加项目时会出现该页面类型，不需要修改 A 或网格代码：
+
+```ts
+import { defineAsyncComponent } from 'vue'
+import type { PageDefinition } from './contracts'
+
+export default {
+  id: 'my-page',
+  title: '我的页面',
+  description: '一个独立的小世界。',
+  component: defineAsyncComponent(() => import('./MyPage.vue')),
+} satisfies PageDefinition
+```
+
+页面组件接收 `nodeId: string`。需要持久化时，把这个 ID 纳入存储键，使同一实现的多个实例互不干扰。空间只处理节点与位置；页面内部可以自由使用自己的状态和插件。
+
+根节点必须是文件夹，每个非根节点只有一个父节点。数据校验拒绝悬空引用、重叠、越界、多父节点与循环。每一层采用同一规则，没有写死文件夹层数。
+
+页面通过 KeepAlive 缓存最近八个实例；重要业务数据仍由页面自己的持久化层保存。页面快捷键应在激活时绑定、停用时解绑，避免后台页面处理快捷键。
 
 ## 新增功能：只添加一个文件
 
