@@ -23,23 +23,24 @@
 .folder-path a:hover { text-decoration: underline; }
 .folder-path span { margin-left: auto; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 
-/* Thin seams between cells, wider seams at the two palace boundaries. */
-.sudoku-board {
-  --group: repeat(3, minmax(0, 1fr));
-  --tracks: var(--group) .2cqw var(--group) .2cqw var(--group);
+/* Clip each block once so every shared cell edge stays straight. */
+.sudoku-board, .sudoku-group {
   display: grid;
-  grid-template-columns: var(--tracks);
-  grid-template-rows: var(--tracks);
-  gap: .66cqw;
-  aspect-ratio: 1;
-  border-radius: 1.9cqw;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.sudoku-board { gap: 1.65cqw; aspect-ratio: 1; }
+.sudoku-group {
+  gap: .6cqw;
+  overflow: hidden;
+  border-radius: 2.5cqw;
   background: #103c80;
-  box-shadow: 0 0 0 .38cqw #113a79, 0 .35cqw 0 .4cqw #b8eaff99, 0 2.5cqw 6cqw #103b8066;
+  box-shadow: 0 0 0 .34cqw #113a79, 0 .35cqw 0 .36cqw #b8eaff99, 0 1.2cqw 2.4cqw #103b8055;
 }
 .empty-cell, .space-tile {
   position: relative;
   min-width: 0; min-height: 0;
-  border-radius: 1.8cqw;
+  border-radius: 0;
   color: white;
   transition: filter .16s, transform .16s;
 }
@@ -64,7 +65,6 @@
 @media (hover: hover) {
   .empty-cell:hover svg { opacity: .95; }
   .empty-cell:hover, .space-tile:hover { filter: brightness(1.15); }
-  .space-tile:hover { transform: translateY(-.25cqw); }
 }
 .sudoku-board :is(a,button):active { transform: scale(.97); }
 .space-tile {
@@ -80,12 +80,11 @@
   text-shadow: 0 1px 3px #062770;
 }
 .space-tile::before {
-  content: ''; position: absolute; inset: 2% 2% auto; height: 49%;
-  border-radius: 1.55cqw 1.55cqw 50% 50%;
+  content: ''; position: absolute; inset: 0 0 auto; height: 49%;
   background: linear-gradient(#efffff8a, #ccfaff09);
 }
 .space-tile > * { position: relative; }
-.folder-tile { padding: 2.6cqw; border-radius: 2.2cqw; }
+.folder-tile { padding: 2.6cqw; border-radius: inherit; }
 .folder-tile strong { margin-top: auto; font-size: clamp(14px, 3.4cqw, 26px); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
 .folder-tile small { margin-top: .6cqw; font-size: clamp(12px, 2.1cqw, 16px); color: #e1f6ff; }
 .folder-icon {
@@ -110,7 +109,7 @@
   background-color: #092f8b88;
   background-image: linear-gradient(#bfecff55 1px, transparent 1px), linear-gradient(90deg, #bfecff55 1px, transparent 1px);
   background-size: calc(100% / 9) calc(100% / 9);
-  border-radius: .5cqw; overflow: hidden; box-shadow: 0 0 0 1px #c4e9ff77;
+  overflow: hidden; box-shadow: 0 0 0 1px #c4e9ff77;
 }
 .folder-preview b { background: #e0f9ff; }
 .page-tile { align-items: center; justify-content: center; gap: .38cqw; padding: .15cqw; }
