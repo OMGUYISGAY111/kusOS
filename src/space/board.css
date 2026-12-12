@@ -40,7 +40,6 @@
   grid-template-rows: repeat(3, minmax(0, 1fr));
 }
 .sudoku-board {
-  --frame-blue: #69a7e5;
   position: relative;
   isolation: isolate;
   gap: 1.65cqw;
@@ -54,7 +53,7 @@
   inset: -1.8cqw;
   border-radius: 4.3cqw;
   border: max(1px, .19cqw) solid #cff5ff;
-  background: var(--frame-blue);
+  background: #69a7e5;
   box-shadow:
     inset 0 .22cqw .36cqw #bcefffaa,
     inset 0 -.45cqw .7cqw #316eb3,
@@ -70,12 +69,9 @@
   gap: .5cqw;
   overflow: hidden;
   border-radius: var(--group-radius);
-  background: var(--frame-blue);
-  box-shadow: 0 0 0 .3cqw #3978b9, 0 .24cqw 0 .32cqw #b8eaff99;
 }
 .sudoku-group:not(:has(.folder-tile)) {
   padding: var(--rim);
-  box-shadow: 0 0 0 .3cqw #3978b9, inset 0 .16cqw .22cqw #c4e6ff, inset 0 -.23cqw .25cqw #3876b9;
 }
 .empty-cell, .space-tile {
   position: relative;
