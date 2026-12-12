@@ -24,7 +24,7 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <main class="folder-view" :aria-label="folder.title">
+  <main class="folder-view" :aria-label="folder.title" :data-folder-id="folder.id">
     <slot />
     <section class="sudoku-board" aria-label="九乘九网格">
       <div v-for="(group, index) in groups" :key="index" class="sudoku-group">
@@ -36,6 +36,7 @@ const groups = computed(() => {
           <Plus aria-hidden="true" />
         </button>
         <a v-for="item in group.items" :key="item.nodeId" class="space-tile"
+          :data-node-id="item.nodeId"
           :class="item.node.kind === 'folder' ? 'folder-tile' : ['page-tile', cornerClass(item)]"
           :href="nodeHash(space, item.nodeId)"
           :aria-label="`打开${item.node.kind === 'folder' ? '文件夹' : '页面'}：${item.node.title}`"

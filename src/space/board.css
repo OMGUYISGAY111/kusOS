@@ -18,6 +18,8 @@
 }
 .space-grid-open .space-notice { position: fixed; top: 0; z-index: 3; }
 .folder-view {
+  /* Let both levels share the same center during a folder transition. */
+  grid-area: 1 / 1;
   position: relative;
   width: min(94vw, 90dvh, 800px);
   container-type: inline-size;
