@@ -40,12 +40,13 @@
   grid-template-rows: repeat(3, minmax(0, 1fr));
 }
 .sudoku-board {
+  --frame-blue: #69a7e5;
   position: relative;
   isolation: isolate;
   gap: 1.65cqw;
   aspect-ratio: 1;
 }
-/* A continuous glass backing keeps landscape details out of the gutters. */
+/* The outer rim, gutters and cell dividers share a single surface color. */
 .sudoku-board::before {
   content: '';
   position: absolute;
@@ -53,12 +54,11 @@
   inset: -1.8cqw;
   border-radius: 4.3cqw;
   border: max(1px, .19cqw) solid #cff5ff;
-  background: linear-gradient(145deg, #225697f5, #0a2e65f5 48%, #041f4af7);
-  backdrop-filter: blur(12px);
+  background: var(--frame-blue);
   box-shadow:
     inset 0 .22cqw .36cqw #bcefffaa,
-    inset 0 -.45cqw .7cqw #001332b3,
-    0 0 0 .24cqw #06254e,
+    inset 0 -.45cqw .7cqw #316eb3,
+    0 0 0 .24cqw #2e629e,
     0 .8cqw 1.4cqw #00163480,
     0 2cqw 4.8cqw #00153870;
   pointer-events: none;
@@ -70,12 +70,12 @@
   gap: .5cqw;
   overflow: hidden;
   border-radius: var(--group-radius);
-  background: linear-gradient(135deg, #74afea, #4685ca);
-  box-shadow: 0 0 0 .34cqw #113a79, 0 .35cqw 0 .36cqw #b8eaff99, 0 1.2cqw 2.4cqw #103b8055;
+  background: var(--frame-blue);
+  box-shadow: 0 0 0 .3cqw #3978b9, 0 .24cqw 0 .32cqw #b8eaff99;
 }
 .sudoku-group:not(:has(.folder-tile)) {
   padding: var(--rim);
-  box-shadow: 0 0 0 .34cqw #0b2f61, inset 0 .16cqw .22cqw #c4e6ff, inset 0 -.23cqw .25cqw #194884;
+  box-shadow: 0 0 0 .3cqw #3978b9, inset 0 .16cqw .22cqw #c4e6ff, inset 0 -.23cqw .25cqw #3876b9;
 }
 .empty-cell, .space-tile {
   position: relative;
