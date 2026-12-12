@@ -64,14 +64,17 @@
   pointer-events: none;
 }
 .sudoku-group {
+  --group-radius: 2.5cqw;
+  --rim: .52cqw;
+  --inner-radius: calc(var(--group-radius) - var(--rim));
   gap: .5cqw;
   overflow: hidden;
-  border-radius: 2.5cqw;
+  border-radius: var(--group-radius);
   background: linear-gradient(135deg, #74afea, #4685ca);
   box-shadow: 0 0 0 .34cqw #113a79, 0 .35cqw 0 .36cqw #b8eaff99, 0 1.2cqw 2.4cqw #103b8055;
 }
 .sudoku-group:not(:has(.folder-tile)) {
-  padding: .52cqw;
+  padding: var(--rim);
   box-shadow: 0 0 0 .34cqw #0b2f61, inset 0 .16cqw .22cqw #c4e6ff, inset 0 -.23cqw .25cqw #194884;
 }
 .empty-cell, .space-tile {
@@ -81,6 +84,10 @@
   color: white;
   transition: filter .16s, transform .16s;
 }
+.corner-top-left { border-top-left-radius: var(--inner-radius); }
+.corner-top-right { border-top-right-radius: var(--inner-radius); }
+.corner-bottom-left { border-bottom-left-radius: var(--inner-radius); }
+.corner-bottom-right { border-bottom-right-radius: var(--inner-radius); }
 
 /* A flat, shadowed floor sits below four bevelled inner walls. */
 .empty-cell {
