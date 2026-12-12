@@ -22,9 +22,9 @@
   width: min(94vw, 90dvh, 800px);
   container-type: inline-size;
 }
-.folder-view:has(.folder-path) { width: min(94vw, 100dvh - 96px, 800px); }
+.folder-view:has(.folder-path) { width: min(94vw, 96dvh - 96px, 800px); }
 .folder-path {
-  position: absolute; bottom: calc(100% + 10px); width: 100%;
+  position: absolute; bottom: calc(100% + 2cqw + 8px); width: 100%;
   display: flex; align-items: center; gap: 16px;
   color: #062c61; font-size: 14px;
   text-shadow: 0 0 3px white, 0 0 8px white;
@@ -39,7 +39,30 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
 }
-.sudoku-board { gap: 1.65cqw; aspect-ratio: 1; }
+.sudoku-board {
+  position: relative;
+  isolation: isolate;
+  gap: 1.65cqw;
+  aspect-ratio: 1;
+}
+/* A continuous glass backing keeps landscape details out of the gutters. */
+.sudoku-board::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1.8cqw;
+  border-radius: 4.3cqw;
+  border: max(1px, .19cqw) solid #cff5ff;
+  background: linear-gradient(145deg, #225697f5, #0a2e65f5 48%, #041f4af7);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 .22cqw .36cqw #bcefffaa,
+    inset 0 -.45cqw .7cqw #001332b3,
+    0 0 0 .24cqw #06254e,
+    0 .8cqw 1.4cqw #00163480,
+    0 2cqw 4.8cqw #00153870;
+  pointer-events: none;
+}
 .sudoku-group {
   gap: .6cqw;
   overflow: hidden;
