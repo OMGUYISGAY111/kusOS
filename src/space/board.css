@@ -64,11 +64,15 @@
   pointer-events: none;
 }
 .sudoku-group {
-  gap: .6cqw;
+  gap: .5cqw;
   overflow: hidden;
   border-radius: 2.5cqw;
-  background: #103c80;
+  background: linear-gradient(135deg, #74afea, #4685ca);
   box-shadow: 0 0 0 .34cqw #113a79, 0 .35cqw 0 .36cqw #b8eaff99, 0 1.2cqw 2.4cqw #103b8055;
+}
+.sudoku-group:not(:has(.folder-tile)) {
+  padding: .52cqw;
+  box-shadow: 0 0 0 .34cqw #0b2f61, inset 0 .16cqw .22cqw #c4e6ff, inset 0 -.23cqw .25cqw #194884;
 }
 .empty-cell, .space-tile {
   position: relative;
@@ -78,19 +82,16 @@
   transition: filter .16s, transform .16s;
 }
 
-/* Light hits the lower lip of a recess and the upper rim of a raised tile. */
+/* A flat, shadowed floor sits below four bevelled inner walls. */
 .empty-cell {
   display: grid; place-items: center; padding: 0;
-  border: 1px solid;
-  border-color: #092c65 #4a8fd4 #a4e0ff #1f5399;
-  background:
-    radial-gradient(ellipse at 65% 110%, #80caff99, transparent 74%),
-    linear-gradient(145deg, #23569f, #397acd 62%, #529aeb);
+  appearance: none;
+  border: .62cqw solid;
+  border-color: #0a2a5d #3970ab #518ac9 #123a72;
+  background: #24559a;
   box-shadow:
-    inset .42cqw .65cqw 1cqw #031e5999,
-    inset .1cqw .2cqw .3cqw #05296399,
-    inset -.2cqw -.32cqw .5cqw #98ddff66,
-    0 .17cqw .05cqw #7ec5ff;
+    inset .45cqw .65cqw 1.18cqw #020f36ac,
+    inset 0 0 .48cqw #021a46a6;
 }
 .empty-cell svg { width: 3.5cqw; height: 3.5cqw; opacity: 0; }
 .empty-cell:focus-visible svg { opacity: 1; }
@@ -99,7 +100,8 @@
   .empty-cell:hover svg { opacity: .95; }
   .empty-cell:hover, .space-tile:hover { filter: brightness(1.15); }
 }
-.sudoku-board :is(a,button):active { transform: scale(.97); }
+.empty-cell:active { filter: brightness(.85); }
+.space-tile:active { transform: scale(.97); }
 .space-tile {
   display: flex; flex-direction: column;
   overflow: hidden;
