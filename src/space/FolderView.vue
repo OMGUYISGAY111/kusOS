@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { FileText, Folder, Plus, CornerDownRight } from 'lucide-vue-next'
+import { FileText, Folder, Plus, CornerDownRight, Home } from 'lucide-vue-next'
 import { canPlace, sizeOf, type FolderNode, type Space } from './model'
 import { nodeHash } from './navigation'
 
 const props = defineProps<{ space: Space; folder: FolderNode }>()
-defineEmits<{ add: [point: { x: number; y: number }] }>()
+defineEmits<{ add: [point: { x: number; y: number } | null] }>()
 const cells = Array.from({ length: 81 }, (_, index) => ({ x: index % 9, y: Math.floor(index / 9) }))
 const items = computed(() => props.folder.children.map(item => ({ ...item, node: props.space.nodes[item.nodeId]! })))
 const folders = computed(() => items.value.filter(item => item.node.kind === 'folder').length)
@@ -42,7 +42,13 @@ const occupied = computed(() => folders.value * 9 + pages.value)
             </div>
           </div>
         </div>
-        <div class="board-bottomline"><span>点击打开 · 空格可添加</span><span>每一宫，容纳一个小世界</span></div>
+        <div class="board-console">
+          <a class="console-dial" :href="nodeHash(space, space.rootId)" aria-label="回到根空间" title="回到根空间"><Home :size="22" :stroke-width="1.5" /></a>
+          <div class="console-counter"><span>文件夹</span><strong>{{ String(folders).padStart(2, '0') }}</strong></div>
+          <span class="console-instruction">点击打开 · 空格可添加</span>
+          <div class="console-counter"><span>页面</span><strong>{{ String(pages).padStart(2, '0') }}</strong></div>
+          <button class="console-dial" aria-label="添加新项目" title="添加新项目" @click="$emit('add', null)"><Plus :size="25" :stroke-width="1.5" /></button>
+        </div>
       </section>
 
       <aside class="space-guide">

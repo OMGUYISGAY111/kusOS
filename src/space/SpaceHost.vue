@@ -8,6 +8,7 @@ import { ancestors, type SpaceNode } from './model'
 import { nodeHash, resolveHash } from './navigation'
 import { createSpaceStore } from './store'
 import './space.css'
+import './chrome.css'
 
 const { space, notice, insert } = createSpaceStore()
 const hash = ref(window.location.hash)
