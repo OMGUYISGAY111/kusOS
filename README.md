@@ -95,6 +95,10 @@ const { notify } = useWorkspace()
 - Vite glob 在开发/构建时发现文件；已发布的网站增加源文件后需要重新构建部署。
 - 应用使用现代浏览器技术，复刻的是视觉与布局，不要求旧版浏览器。
 
-## 风景背景
+## 字体与风景背景
+
+棋盘改用系统自带的年代字体，不再打包字库：文件夹名和面包屑用黑体（`SimHei` / 黑体-简 / `Heiti SC`），计数、页面名和返回链接用宋体（`SimSun` / 华文宋体 / `Noto Serif CJK SC`）。2000 年代中文界面的粗糙感本来就来自宋体 12px 的点阵边缘和黑体笔画的钝角，字面越普通，越像当年直接截下来的图；独立页面仍使用各自的主题字体。
+
+`public/fonts/fusion-pixel/` 里是上一版试过的 [缝合像素 / Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10)（SIL OFL 1.1，约 680 KB）。想换回像素字，把它加回 `src/space/board.css` 的 `@font-face` 与 `.space-grid-open` 的 `font-family` 即可；确定不用时删除该目录可以省下这份体积。候选字（宋体、黑体、华文中宋、幼圆、楷体、微软雅黑、文泉驿正黑）的横向样张见 `docs/font-specimen/index.html`。
 
 棋盘背景使用 ClickerHappy 在 [Pexels 发布的绿坡与独树照片](https://www.pexels.com/photo/green-tree-on-green-grass-field-under-white-clouds-and-blue-sky-1083386/)，遵循 [Pexels 许可](https://www.pexels.com/license/)。照片随应用打包，色彩和裁切由 CSS 控制。

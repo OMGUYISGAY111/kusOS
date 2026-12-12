@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>棋盘字体样张</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/space/board.css">
+<style>
+  html, body { margin: 0; }
+  body { background: #0b2440; }
+  .space-grid-open {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 40px 0 60px;
+  }
+  .spec { margin: 0 auto 34px; }
+  .spec .folder-view { width: 780px !important; }
+  .spec-label {
+    width: 780px; margin: 0 auto 6px;
+    font: 13px/1.4 Tahoma, sans-serif; color: #bfe4ff; letter-spacing: .5px;
+  }
+  @font-face {
+    font-family: "Fusion Pixel";
+    src: url("/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.otf.woff2") format("woff2");
+    font-display: block;
+  }
+  @font-face {
+    font-family: "WQY Specimen";
+    src: url("./wqy-zenhei.woff2") format("woff2");
+    font-display: block;
+  }
+  /* Board CSS now pins the tile captions to SimHei; the sheet needs each row's
+     own family to win, so reset the inner captions to the row's value. */
+  .spec .folder-tile strong,
+  .spec .folder-path strong { font-family: inherit; }
+  .mixed .folder-tile strong { font-family: SimHei, "黑体", sans-serif; }
+  .mixed .folder-tile small,
+  .mixed .page-tile span,
+  .mixed .folder-path a,
+  .mixed .folder-path strong { font-family: SimSun, "宋体", serif; }
+</style>
+</head>
+<body>
+<div class="space-grid-open" id="root"></div>
+
+<script type="module">
+const FONTS = [
+  ['缝合像素 Fusion Pixel（现状）', '"Fusion Pixel", Tahoma, sans-serif', ''],
+  ['宋体 SimSun', 'SimSun, "宋体", serif', ''],
+  ['黑体 SimHei', 'SimHei, "黑体", sans-serif', ''],
+  ['华文中宋 STZhongsong', '"STZhongsong", "华文中宋", SimSun, serif', ''],
+  ['幼圆 SimYou', '"SimYou", "幼圆", "Microsoft YaHei", sans-serif', ''],
+  ['楷体 KaiTi', 'KaiTi, "楷体", serif', ''],
+  ['微软雅黑（2006，对照）', '"Microsoft YaHei", "微软雅黑", sans-serif', ''],
+  ['文泉驿正黑（2007，打包 woff2 55KB）', '"WQY Specimen", Tahoma, sans-serif', ''],
+  ['黑体标题 + 宋体小字（系统栈）', 'SimSun, "宋体", serif', 'mixed'],
+]
+
+const FOLDERS = [
+  { name: '灵感档案', count: 3 },
+  { name: '生活切片', count: 2 },
+  { name: '私人收藏', count: 1 },
+]
+const PAGES = ['年代工作台', '日常手记', '灵感便笺', '一日一记', '收藏笔记']
+
+const folderTile = (f) =>
+  `<a class="space-tile folder-tile" style="grid-column:1 / span 3; grid-row:1 / span 3" href="#">
+    <span class="folder-icon"></span>
+    <strong>${f.name}</strong>
+    <small>${f.count} 个项目</small>
+  </a>`
+
+const pageTile = (name, col, row) =>
+  `<a class="space-tile page-tile corner-top-left" style="grid-column:${col}; grid-row:${row}" href="#">
+    <span>${name}</span>
+  </a>`
+
+const emptyCell = (col, row) =>
+  `<button class="empty-cell" style="grid-column:${col}; grid-row:${row}"></button>`
+
+function board() {
+  const pages = [...PAGES]
+  const groups = []
+  for (let g = 0; g < 9; g++) {
+    const rows = Math.floor(g / 3), cols = g % 3
+    let inner = ''
+    if (g === 0) inner = folderTile(FOLDERS[0])
+    else if (g === 1) inner = folderTile(FOLDERS[1])
+    else if (g === 3) inner = folderTile(FOLDERS[2])
+    else {
+      const two = pages.splice(0, 2)
+      inner = two.map((p, i) => pageTile(p, i + 1, 1)).join('')
+      for (let k = 0; k < 9; k++) {
+        const col = k % 3 + 1, row = Math.floor(k / 3) + 1
+        if (row === 1 && col <= two.length) continue
+        inner += emptyCell(col, row)
+      }
+    }
+    groups.push(`<div class="sudoku-group" style="grid-area:${rows + 1} / ${cols + 1}">${inner}</div>`)
+  }
+  return `<section class="sudoku-board">${groups.join('')}</section>`
+}
+
+const root = document.getElementById('root')
+for (const [label, family, mode] of FONTS) {
+  const wrap = document.createElement('div')
+  wrap.className = 'spec'
+  wrap.innerHTML = `
+    <div class="spec-label">${label}</div>
+    <div class="folder-view ${mode}" style="font-family:${family}">
+      <nav class="folder-path"><a href="#">← 返回上级</a><strong>我的空间</strong></nav>
+      <div class="folder-stage">${board()}</div>
+    </div>`
+  root.appendChild(wrap)
+}
+</script>
+</body>
+</html>
