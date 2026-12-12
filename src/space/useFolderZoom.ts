@@ -44,26 +44,33 @@ export function useFolderZoom() {
     const start = `translate(${x}px, ${y}px) scale(${small.width / large.width})`
     child.style.zIndex = '1'
 
-    const duration = target ? 380 : 310
     const options: KeyframeAnimationOptions = {
-      duration,
+      duration: target ? 540 : 460,
       direction: target ? 'normal' : 'reverse',
-      easing: target ? 'cubic-bezier(.24,.64,.28,1)' : 'cubic-bezier(.45,0,.45,1)',
       fill: 'both',
     }
+    // Give the eight siblings a head start before the new board covers them.
     const expansion = child.animate([
       { transform: start, opacity: 0 },
-      { opacity: 1, offset: .18 },
+      { transform: start, opacity: 0, offset: .2, easing: 'cubic-bezier(.4,.06,.2,1)' },
+      { opacity: 1, offset: .32 },
       { transform: 'translate(0, 0) scale(1)', opacity: 1 },
     ], options)
     const animations = [
       expansion,
       parent.animate([
-        { transform: 'scale(1)', opacity: 1 },
-        { opacity: .78, offset: .5 },
-        { transform: 'scale(.96)', opacity: 0 },
+        { opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0, offset: .95 }, { opacity: 0 },
       ], options),
     ]
+    for (const group of parent.querySelectorAll<HTMLElement>('.sudoku-group')) {
+      if (group.contains(tile)) continue
+      animations.push(group.animate([
+        { transform: 'scale(1)', opacity: 1, easing: 'ease-in-out' },
+        { opacity: 1, offset: .38 },
+        { transform: 'scale(0)', opacity: 0, offset: .64 },
+        { transform: 'scale(0)', opacity: 0 },
+      ], options))
+    }
     const path = child.querySelector('.folder-path')
     if (path) animations.push(path.animate([
       { opacity: 0 }, { opacity: 0, offset: .78 }, { opacity: 1 },
