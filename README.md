@@ -93,3 +93,7 @@ const { notify } = useWorkspace()
 - 数据只保存在当前浏览器，不提供服务器同步。不要将本演示作为唯一的数据备份。
 - Vite glob 在开发/构建时发现文件；已发布的网站增加源文件后需要重新构建部署。
 - 应用使用现代浏览器技术，复刻的是视觉与布局，不要求旧版浏览器。
+
+## 风景背景
+
+棋盘背景使用 ClickerHappy 在 [Pexels 发布的绿坡与独树照片](https://www.pexels.com/photo/green-tree-on-green-grass-field-under-white-clouds-and-blue-sky-1083386/)，遵循 [Pexels 许可](https://www.pexels.com/license/)。照片随应用打包，色彩和裁切由 CSS 控制。

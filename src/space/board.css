@@ -2,10 +2,19 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
+  isolation: isolate;
+  background-color: #86c6f4;
+}
+.space-grid-open::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
   background:
-    radial-gradient(ellipse at 18% 0%, #d7f6ff9c, transparent 56%),
-    radial-gradient(ellipse at 96% 95%, #69c9ee70, transparent 52%),
-    linear-gradient(145deg, #9ed7ff, #619bde 66%, #3672b9);
+    linear-gradient(#0077df70, #00bffa22 42%, transparent 62%),
+    url('./green-hill.jpg') left 52% / cover no-repeat;
+  filter: saturate(1.35);
+}
+@media (max-aspect-ratio: 1/1) {
+  .space-grid-open::before { background-position: 75% center; }
 }
 .space-grid-open .space-notice { position: fixed; top: 0; z-index: 3; }
 .folder-view {
@@ -18,6 +27,7 @@
   position: absolute; bottom: calc(100% + 10px); width: 100%;
   display: flex; align-items: center; gap: 16px;
   color: #062c61; font-size: 14px;
+  text-shadow: 0 0 3px white, 0 0 8px white;
 }
 .folder-path a { display: flex; align-items: center; flex-shrink: 0; padding: 6px 0; text-decoration: none; }
 .folder-path a:hover { text-decoration: underline; }
