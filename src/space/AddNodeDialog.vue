@@ -10,8 +10,9 @@ const dialog = ref<HTMLDialogElement>()
 const kind = ref<'page' | 'folder'>('page')
 const title = ref('')
 const pageType = ref(pages[0]?.id ?? '')
+const autoPlace = ref(false)
 const position = computed(() => {
-  if (!props.point) return findFreeCell(props.space, props.folder, kind.value)
+  if (!props.point || (kind.value === 'folder' && autoPlace.value)) return findFreeCell(props.space, props.folder, kind.value)
   const x = kind.value === 'folder' ? Math.floor(props.point.x / 3) * 3 : props.point.x
   const y = kind.value === 'folder' ? Math.floor(props.point.y / 3) * 3 : props.point.y
   return canPlace(props.space, props.folder, kind.value, x, y) ? { x, y } : null
@@ -38,7 +39,8 @@ function submit() {
       <input id="node-title" v-model="title" class="dialog-input" placeholder="给这个小世界起个名字" maxlength="40" required autofocus />
       <template v-if="kind === 'page'"><label class="dialog-label" for="page-type">页面类型</label><select id="page-type" v-model="pageType" class="dialog-input"><option v-for="page in pages" :key="page.id" :value="page.id">{{ page.title }}</option></select><p class="dialog-help">每个页面独立保存内容，可以放心创建不同的笔记空间。</p></template>
       <p v-else class="dialog-help">打开后是新的 9 × 9 空间，可以继续放入文件夹和页面。</p>
-      <div class="placement-message" :class="{ invalid: !position }">{{ position ? `放置于 ${String.fromCharCode(65 + position.x)}${position.y + 1}${kind === 'folder' ? ' 开始的 3 × 3 宫' : ' 格'}` : kind === 'folder' ? '这一宫有其他项目，请取消后选择完整空宫，或从“添加项目”自动寻找位置。' : '当前空间没有可用格子。' }}</div>
+      <div class="placement-message" :class="{ invalid: !position }">{{ position ? `放置于 ${String.fromCharCode(65 + position.x)}${position.y + 1}${kind === 'folder' ? ' 开始的 3 × 3 宫' : ' 格'}` : kind === 'folder' ? '这一宫有其他项目，请选择完整空宫。' : '当前空间没有可用格子。' }}</div>
+      <button v-if="kind === 'folder' && point && !position && !autoPlace" class="space-secondary-button" type="button" @click="autoPlace = true">自动寻找空位</button>
       <div class="dialog-actions"><button type="button" class="space-secondary-button" @click="dialog?.close()">取消</button><button type="submit" class="space-primary-button" :disabled="!ready"><Plus :size="16" />创建{{ kind === 'folder' ? '文件夹' : '页面' }}</button></div>
     </form>
   </dialog>

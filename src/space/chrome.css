@@ -1,23 +1,3 @@
-/* Shared console and dialog controls for the folder view. */
-.board-console { display: flex; align-items: center; gap: 16px; padding-top: 14px; }
-.console-dial {
-  display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0;
-  border: 2px solid #edf8ff; border-radius: 50%; color: #3b566c;
-  background: radial-gradient(circle at 32% 23%, #fff 0%, #d8e6ed 33%, #a2b9ca 60%, #e4f1f8 69%, #738d9f 80%);
-  box-shadow: inset 0 0 0 2px #869eb1, 0 0 0 1px #647a8e, 0 2px 3px #25384e77;
-  text-decoration: none;
-}
-.console-dial:hover { filter: brightness(1.12); }
-.console-dial:active { box-shadow: inset 0 2px 5px #536e82; }
-.console-counter { text-align: center; flex-shrink: 0; }
-.console-counter > span { display: block; color: #304e6c; font-size: 12px; margin-bottom: 3px; text-shadow: 0 1px #e6f3fc; }
-.console-counter > strong {
-  display: block; width: 86px; font: 300 34px/40px "Segoe UI", sans-serif; color: #e9faff;
-  background: linear-gradient(#15356c, #315d9f 55%, #4385b8); border: 2px solid; border-color: #627d9d #effaff #effaff #6d849e; border-radius: 5px;
-  box-shadow: inset 0 2px 5px #001735aa; text-shadow: 0 0 5px #8ed7ff88;
-}
-.console-instruction { flex: 1; text-align: center; color: #405d78; font-size: 12px; text-shadow: 0 1px #e9f6ff; }
-/* The add dialog belongs to the same chrome navigation surface. */
 .space-dialog { background: linear-gradient(115deg, #eef5fa, #bbccdd); color: #263f5d; border: 2px solid; border-color: #eff8ff #667c92 #667c92 #eff8ff; border-radius: 7px; }
 .space-dialog::backdrop { background: #030b21a6; }
 .space-dialog .dialog-heading > div > span, .space-dialog .dialog-help { color: #4f6680; }
@@ -29,5 +9,3 @@
 .space-dialog .placement-message.invalid { background: #fff0cd; color: #835c11; border-color: #d8ba76; }
 .space-dialog .space-primary-button { background: linear-gradient(#5c85e5, #254daa); border-color: #1d3b80; box-shadow: inset 0 1px #b3caff; border-radius: 4px; }
 .space-dialog .space-secondary-button { background: linear-gradient(#f6fbff, #c2d3e3); border-color: #859eb7; color: #34506d; border-radius: 4px; }
-@media (max-width: 600px) {
-}
