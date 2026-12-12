@@ -18,22 +18,43 @@
 }
 .space-grid-open .space-notice { position: fixed; top: 0; z-index: 3; }
 .folder-view {
-  /* Let both levels share the same center during a folder transition. */
-  grid-area: 1 / 1;
+  --nav-height: clamp(36px, min(6vw, 6dvh), 50px);
   position: relative;
   width: min(94vw, 90dvh, 800px);
+  aspect-ratio: 1;
   container-type: inline-size;
 }
-.folder-view:has(.folder-path) { width: min(94vw, 96dvh - 96px, 800px); }
-.folder-path {
-  position: absolute; bottom: calc(100% + 2cqw + 8px); width: 100%;
-  display: flex; align-items: center; gap: 16px;
-  color: #062c61; font-size: 14px;
-  text-shadow: 0 0 3px white, 0 0 8px white;
+.folder-stage, .folder-path {
+  width: calc(100% - var(--nav-height));
+  margin-inline: auto;
 }
-.folder-path a { display: flex; align-items: center; flex-shrink: 0; padding: 6px 0; text-decoration: none; }
+.folder-path {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--nav-height);
+  color: #092e60;
+  text-shadow: 0 1px 1px #cdeaff;
+}
+.folder-path a {
+  position: absolute; left: 0;
+  display: flex; align-items: center;
+  min-height: 36px; font-size: 14px;
+  text-decoration: none;
+}
 .folder-path a:hover { text-decoration: underline; }
-.folder-path span { margin-left: auto; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.folder-path strong {
+  max-width: calc(100% - 160px); min-width: 0;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+  font-size: clamp(15px, 2.8cqw, 20px);
+}
+.folder-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  isolation: isolate;
+}
 
 /* Clip each block once so every shared cell edge stays straight. */
 .sudoku-board, .sudoku-group {
@@ -42,13 +63,14 @@
   grid-template-rows: repeat(3, minmax(0, 1fr));
 }
 .sudoku-board {
+  grid-area: 1 / 1;
   position: relative;
   isolation: isolate;
   gap: 1.65cqw;
   aspect-ratio: 1;
 }
 /* The outer rim, gutters and cell dividers share a single surface color. */
-.sudoku-board::before {
+.folder-view::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -167,5 +189,8 @@
 }
 @container (max-width: 350px) {
   .folder-tile { padding: 1.8cqw; }
+  .page-tile span { font-size: 11px; letter-spacing: -.09em; }
+}
+@container (max-width: 300px) {
   .folder-tile .folder-preview { display: none; }
 }

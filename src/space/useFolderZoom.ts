@@ -35,7 +35,7 @@ export function useFolderZoom() {
       return done()
     }
 
-    // The parent and child can have different sizes. Measure both after layout.
+    // Only the inner grids move. The common frame and navigation stay mounted.
     const [child, parent] = target ? [el, from] : [from, el]
     const small = tile.getBoundingClientRect()
     const large = child.getBoundingClientRect()
@@ -56,12 +56,9 @@ export function useFolderZoom() {
       { opacity: 1, offset: .32 },
       { transform: 'translate(0, 0) scale(1)', opacity: 1 },
     ], options)
-    const animations = [
-      expansion,
-      parent.animate([
-        { opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0, offset: .95 }, { opacity: 0 },
-      ], options),
-    ]
+    const animations = [expansion, tile.animate([
+      { opacity: 1 }, { opacity: 1, offset: .2 }, { opacity: 0, offset: .32 }, { opacity: 0 },
+    ], options)]
     for (const group of parent.querySelectorAll<HTMLElement>('.sudoku-group')) {
       if (group.contains(tile)) continue
       animations.push(group.animate([
@@ -71,11 +68,6 @@ export function useFolderZoom() {
         { transform: 'scale(0)', opacity: 0 },
       ], options))
     }
-    const path = child.querySelector('.folder-path')
-    if (path) animations.push(path.animate([
-      { opacity: 0 }, { opacity: 0, offset: .78 }, { opacity: 1 },
-    ], options))
-
     // A second navigation may arrive before the first animation has finished.
     stop = () => {
       stop = undefined

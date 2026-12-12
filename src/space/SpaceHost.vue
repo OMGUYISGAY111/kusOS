@@ -49,14 +49,19 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
     </header>
 
     <div v-if="notice || error" class="space-notice" role="status">{{ error || notice }}</div>
-    <Transition v-if="current?.kind === 'folder'" :css="false" v-on="zoom">
-      <FolderView :key="current.id" :space="space" :folder="current" @add="add">
-        <nav v-if="parent" class="folder-path" aria-label="空间路径">
-          <a :href="nodeHash(space, parent.id)" aria-label="返回上级"><ChevronLeft :size="18" />返回上级</a>
-          <span>{{ current.title }}</span>
-        </nav>
-      </FolderView>
-    </Transition>
+    <main v-if="current?.kind === 'folder'" class="folder-view" :aria-label="current.title">
+      <nav class="folder-path" aria-label="空间路径">
+        <a v-if="parent" :href="nodeHash(space, parent.id)" aria-label="返回上级">
+          <ChevronLeft :size="17" aria-hidden="true" />返回上级
+        </a>
+        <strong :title="current.title" aria-live="polite">{{ current.title }}</strong>
+      </nav>
+      <div class="folder-stage">
+        <Transition :css="false" v-on="zoom">
+          <FolderView :key="current.id" :space="space" :folder="current" @add="add" />
+        </Transition>
+      </div>
+    </main>
     <KeepAlive :max="8"><PageHost v-if="current?.kind === 'page'" :key="current.id" :node="current" /></KeepAlive>
     <div v-if="!current" class="space-not-found"><Grid3X3 :size="42" /><h1>这个空间还不存在</h1><p>入口可能已失效，你可以回到起点继续探索。</p><a class="space-primary-button" :href="nodeHash(space, space.rootId)">回到我的空间</a></div>
     <AddNodeDialog v-if="adding && current?.kind === 'folder'" :space="space" :folder="current" :point="addPoint" @close="adding = false" @create="create" />
